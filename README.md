@@ -1,0 +1,51 @@
+# RediseñIA
+
+De la guía docente a la ficha de rediseño con IA de tu asignatura. Aplicación web de un solo fichero.
+
+**Usar la app:** https://fborrasumh.github.io/redisenia/
+
+**Idiomas:** español (por defecto), inglés, portugués; selector en la barra superior (o `?lang=en` / `?lang=pt` en la URL).
+
+## Qué hace
+
+RediseñIA es la app de entrada del programa **MedicinIA** (Facultad de Medicina, UMH). La usa el profesor o profesora **responsable de cada asignatura** para convertir su guía docente en la *ficha de rediseño con IA* a partir de la cual se construye la app de la asignatura.
+
+1. **Guía.** Se sube la guía docente (Word, PDF o texto) o se pega su texto.
+2. **Extracción.** La IA extrae código, nombre, titulación, resultados de aprendizaje, temario, evaluación y actividades. El código comprueba cada dato con una cita literal de la guía, detecta identificadores repetidos, pesos que no suman 100 % y pesos que no aparecen en la guía.
+3. **Patrones.** La IA propone 2-3 patrones de un catálogo cerrado de seis (paciente simulado con voz, tutor de pistas, laboratorio o simulador determinista, diagnóstico por imagen, feedback con rúbrica, repetición espaciada). El código descarta lo que no está en el catálogo y los resultados de aprendizaje que no existen, y marca las justificaciones sin cita comprobada.
+4. **Entrevista.** La IA pregunta solo lo que la guía no dice, en cinco bloques: puntos críticos, práctica que la clase no puede dar, patrones, encaje en la evaluación y material propio. Si falta un bloque, el código añade una pregunta de reserva. Contesta el responsable de la asignatura (con opciones, texto libre, dictado por voz o «No lo sé todavía»).
+5. **Ficha.** La IA redacta la ficha con la guía y las respuestas; cada punto lleva una cita que el código comprueba en la guía o en las respuestas, y se avisan las cifras nuevas. El responsable acepta, cambia o descarta cada punto. Se avisa cuando un patrón necesita clave de IA, porque en MedicinIA la parte evaluable debe funcionar sin clave.
+6. **Entrega.** Firma del responsable (nombre, correo y ORCID con dígito de control comprobado), ficha en Word, especificación en Markdown para construir la app con forja-app-builder, ficha en JSON, ZIP con todo y correo preparado al programa.
+
+El botón «Ver un ejemplo» recorre todo el proceso con una asignatura ficticia, sin clave de IA, en los tres idiomas.
+
+## Cómo se usa la IA
+
+Con la propia clave de OpenAI, Google Gemini o Anthropic Claude. La clave se guarda solo en el navegador. No hace falta servidor.
+
+## Privacidad
+
+La guía, las respuestas, la ficha y la clave se guardan solo en el navegador (IndexedDB y localStorage). Al usar la IA salen hacia el proveedor elegido el texto de la guía (hasta 40 000 caracteres) y las respuestas, con correos, DNI/NIE y teléfonos enmascarados; antes del primer envío de cada sesión se muestra una muestra de lo que sale y se pide confirmación. El dictado por voz usa el reconocimiento de voz del navegador: en Chrome y Edge el audio lo procesa el servicio de voz del navegador, no esta app. Una ficha completa son tres llamadas a la IA, que paga cada persona con su clave.
+
+## Límites
+
+- La IA puede extraer mal o proponer patrones poco adecuados; el código solo comprueba que las citas existen, no que la interpretación sea correcta. El responsable revisa y decide cada punto.
+- La ficha es una propuesta de rediseño, no un informe de calidad ni una modificación oficial de la guía docente.
+- Los PDF escaneados sin texto no se leen: hay que pegar el texto.
+- No hay servidor: el envío al programa se hace adjuntando el ZIP a un correo; el navegador no puede adjuntarlo solo.
+- Probada con IA simulada (incluidas citas inventadas, patrones fuera de catálogo, pesos erróneos y errores de saldo); no se ha probado todavía con una clave real ni con guías docentes reales de la UMH.
+
+## Autoría
+
+Fernando Borrás Rocher (Universidad Miguel Hernández de Elche).
+
+
+ORCID: Fernando Borrás Rocher [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573)
+
+## Cómo citar
+
+Borrás Rocher, F. (2026). *RediseñIA* (v1.0.0) [Software]. (DOI en trámite)
+
+## Licencia
+
+MIT. Véase [LICENSE](LICENSE).
