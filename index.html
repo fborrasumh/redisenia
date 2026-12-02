@@ -409,6 +409,7 @@ fieldset.rd-q{border:1.5px solid var(--linea);margin:0 0 14px;min-width:0}fields
 .rd-txt{margin:0;line-height:1.5}.rd-descarto .rd-txt{text-decoration:line-through;color:var(--gris)}
 .rd-decs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.rd-decs .btn{min-height:40px}
 .okbox{margin-bottom:14px}.card .aviso{margin-top:12px}
+.rd-pat.rd-on{border:2px solid var(--forjado)}.rd-elige{margin-top:10px;font-weight:700}
 </style></head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -490,7 +491,7 @@ fieldset.rd-q{border:1.5px solid var(--linea);margin:0 0 14px;min-width:0}fields
   <h2 class="sec-title" data-i18n="Cómo funciona">Cómo funciona</h2>
   <div class="journey" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
     <div class="jstop" style="--c:#6B4FD8"><span class="jn">1</span><div class="ji"><svg class="i"><use href="#i-upload"/></svg></div><b data-i18n="s.j1b">Subes tu guía docente</b><span data-i18n="s.j1s">En Word, PDF o pegando el texto.</span></div>
-    <div class="jstop" style="--c:#1F6FB2"><span class="jn">2</span><div class="ji"><svg class="i"><use href="#i-sparkles"/></svg></div><b data-i18n="s.j2b">La IA extrae y propone</b><span data-i18n="s.j2s">Resultados, temario, evaluación y 2-3 patrones de IA, cada uno con su cita de la guía, comprobada por código.</span></div>
+    <div class="jstop" style="--c:#1F6FB2"><span class="jn">2</span><div class="ji"><svg class="i"><use href="#i-sparkles"/></svg></div><b data-i18n="s.j2b">La IA extrae y propone</b><span data-i18n="s.j2s">Resultados, temario, evaluación y los patrones de IA recomendados, cada uno con su cita de la guía, comprobada por código. Tú eliges los que quieras.</span></div>
     <div class="jstop" style="--c:#E4572E"><span class="jn">3</span><div class="ji"><svg class="i"><use href="#i-chat"/></svg></div><b data-i18n="s.j3b">Contestas lo que falta</b><span data-i18n="s.j3s">Solo lo que la guía no dice: dónde se atasca tu alumnado, qué práctica falta, qué material tienes.</span></div>
     <div class="jstop" style="--c:#0E8C7A"><span class="jn">4</span><div class="ji"><svg class="i"><use href="#i-check"/></svg></div><b data-i18n="s.j4b">Decides y envías</b><span data-i18n="s.j4s">Aceptas, cambias o descartas cada punto y envías la ficha al programa MedicinIA.</span></div>
   </div>
@@ -522,7 +523,7 @@ fieldset.rd-q{border:1.5px solid var(--linea);margin:0 0 14px;min-width:0}fields
 
 <!-- 3 · PATRONES -->
 <section class="screen" data-step="3">
-  <header class="sh" style="--c:#C98200"><div class="sh-ico"><svg class="i"><use href="#i-target"/></svg></div><div><p class="sh-step" data-i18n="s.paso3">Paso 3 de 6</p><h2 data-i18n="s.pat.t">Patrones de IA propuestos</h2><p class="sh-lede" data-i18n="s.pat.lede">La IA propone 2-3 patrones del catálogo de MedicinIA, justificados con una cita de tu guía. En la ficha decidirás si te quedas con ellos.</p></div></header>
+  <header class="sh" style="--c:#C98200"><div class="sh-ico"><svg class="i"><use href="#i-target"/></svg></div><div><p class="sh-step" data-i18n="s.paso3">Paso 3 de 6</p><h2 data-i18n="s.pat.t">Elige los patrones de IA</h2><p class="sh-lede" data-i18n="s.pat.lede">La IA recomienda los patrones del catálogo de MedicinIA que mejor encajan con tu guía, cada uno con una cita que lo justifica. Tú eliges: marca todos los que quieras usar en tu asignatura.</p></div></header>
   <div id="patOut" aria-live="polite"></div>
 </section>
 
@@ -1367,7 +1368,7 @@ const _T = {
   /* HTML */
   's.empezar': ['Start', 'Começar'], 's.ejemplo': ['See an example', 'Ver um exemplo'],
   's.j1b': ['You upload your course guide', 'Carrega o guia da unidade curricular'], 's.j1s': ['As Word, PDF or by pasting the text.', 'Em Word, PDF ou colando o texto.'],
-  's.j2b': ['The AI extracts and proposes', 'A IA extrai e propõe'], 's.j2s': ['Outcomes, syllabus, assessment and 2-3 AI patterns, each with its quote from the guide, checked by code.', 'Resultados, programa, avaliação e 2-3 padrões de IA, cada um com a sua citação do guia, verificada por código.'],
+  's.j2b': ['The AI extracts and proposes', 'A IA extrai e propõe'], 's.j2s': ['Outcomes, syllabus, assessment and the recommended AI patterns, each with its quote from the guide, checked by code. You choose the ones you want.', 'Resultados, programa, avaliação e os padrões de IA recomendados, cada um com a sua citação do guia, verificada por código. Escolhe os que quiser.'],
   's.j3b': ['You answer what is missing', 'Responde ao que falta'], 's.j3s': ['Only what the guide does not say: where your students get stuck, what practice is missing, what material you have.', 'Apenas o que o guia não diz: onde os seus estudantes ficam bloqueados, que prática falta, que material tem.'],
   's.j4b': ['You decide and send', 'Decide e envia'], 's.j4s': ['You accept, change or discard each point and send the sheet to the MedicinIA programme.', 'Aceita, altera ou descarta cada ponto e envia a ficha ao programa MedicinIA.'],
   's.zl': ['<li>Your guide, your answers and the sheet, stored in this browser</li><li>Your AI key</li><li>The checks and the downloads</li>', '<li>O seu guia, as suas respostas e a ficha, guardados neste navegador</li><li>A sua chave de IA</li><li>As verificações e os descarregamentos</li>'],
@@ -1379,7 +1380,7 @@ const _T = {
   's.extraer': ['Extract the content of the guide', 'Extrair o conteúdo do guia'],
   's.ext.t': ['What your guide says', 'O que diz o seu guia'], 's.ext.lede': ['Review what has been extracted. Items marked ✓ appear literally in your guide; items marked ⚠ could not be checked.', 'Reveja o que foi extraído. O que está marcado com ✓ aparece literalmente no seu guia; o que está marcado com ⚠ não pôde ser verificado.'],
   's.diag': ['Propose patterns and questions', 'Propor padrões e perguntas'],
-  's.pat.t': ['Proposed AI patterns', 'Padrões de IA propostos'], 's.pat.lede': ['The AI proposes 2-3 patterns from the MedicinIA catalogue, justified with a quote from your guide. You will decide in the sheet whether to keep them.', 'A IA propõe 2-3 padrões do catálogo do MedicinIA, justificados com uma citação do seu guia. Na ficha decidirá se os mantém.'],
+  's.pat.t': ['Choose the AI patterns', 'Escolha os padrões de IA'], 's.pat.lede': ['The AI recommends the MedicinIA catalogue patterns that best fit your guide, each with a quote that justifies it. You choose: tick all the ones you want to use in your subject.', 'A IA recomenda os padrões do catálogo do MedicinIA que melhor se adaptam ao seu guia, cada um com uma citação que o justifica. É o próprio que escolhe: marque todos os que quiser usar na sua disciplina.'],
   's.ent.t': ['What the guide does not say', 'O que o guia não diz'], 's.ent.lede': ['You answer, as the person in charge of the subject. Tick the options that fit and add nuance in your own words: the sheet is built from your answers.', 'Responde o próprio, como responsável da disciplina. Marque as opções que se aplicam e matize com as suas palavras: a ficha constrói-se com as suas respostas.'],
   's.genficha': ['Generate the sheet', 'Gerar a ficha'],
   's.fic.t': ['Your redesign sheet', 'A sua ficha de redesenho'], 's.fic.lede': ['Decide each point: accept, change or discard. Only what you accept or change goes into the final sheet.', 'Decida cada ponto: aceitar, alterar ou descartar. Só o que aceitar ou alterar vai para a ficha final.'],
@@ -1392,6 +1393,18 @@ const _T = {
   's.mail': ['Open the e-mail', 'Abrir o e-mail'], 's.prev': ['Preview of the specification', 'Pré-visualização da especificação'],
   's.enviar': ['Send and continue', 'Enviar e continuar'], 'Descargar': ['Download', 'Descarregar'],
   'f.pie': ['Support tool: the AI can make mistakes and the final decision is yours. Your data is stored only in this browser.', 'Ferramenta de apoio: a IA pode enganar-se e a decisão final é sua. Os seus dados são guardados apenas neste navegador.'],
+  /* v1.0.1: el responsable elige los patrones */
+  'Elige los patrones de IA': ['Choose the AI patterns', 'Escolha os padrões de IA'],
+  '{0} de {1} patrones elegidos': ['{0} of {1} patterns chosen', '{0} de {1} padrões escolhidos'],
+  'La IA recomienda los que encajan mejor con tu guía, pero eliges tú: marca todos los que quieras usar en tu asignatura.': ['The AI recommends the ones that best fit your guide, but you choose: tick all the ones you want to use in your subject.', 'A IA recomenda os que melhor se adaptam ao seu guia, mas é o próprio que escolhe: marque todos os que quiser usar na sua disciplina.'],
+  'La IA propuso tipos que no están en el catálogo de MedicinIA y no se han tenido en cuenta: {0}.': ['The AI proposed types that are not in the MedicinIA catalogue and have not been taken into account: {0}.', 'A IA propôs tipos que não estão no catálogo do MedicinIA e não foram tidos em conta: {0}.'],
+  'Recomendado por la IA': ['Recommended by the AI', 'Recomendado pela IA'], 'Lo quiero en mi asignatura': ['I want it in my subject', 'Quero-o na minha disciplina'],
+  'Elige al menos un patrón para tu asignatura': ['Choose at least one pattern for your subject', 'Escolha pelo menos um padrão para a sua disciplina'],
+  'Marca todos los patrones que quieras usar.': ['Tick all the patterns you want to use.', 'Marque todos os padrões que quiser usar.'],
+  'La IA no ha concretado la actividad: pulsa «Cambiar» y escríbela.': ['The AI did not specify the activity: press “Change” and write it.', 'A IA não concretizou a atividade: prima «Alterar» e escreva-a.'],
+  'no lo elegiste en el paso 3': ['you did not choose it in step 3', 'não o escolheu no passo 3'],
+  'Has cambiado respuestas o patrones después de generar la ficha: vuelve a generarla para que los recoja.': ['You changed answers or patterns after generating the sheet: generate it again so that it includes them.', 'Alterou respostas ou padrões depois de gerar a ficha: volte a gerá-la para que os inclua.'],
+  'El catálogo tiene seis tipos de actividad con IA, ya probados en apps de la Facultad. La IA te recomienda los que mejor encajan con tu guía, pero eres tú quien elige: puedes marcar todos los que quieras. Para cada uno se indica si funciona sin clave de IA: en MedicinIA, la parte evaluable de una app debe funcionar sin clave.': ["The catalogue has six types of AI activity, already tested in the Faculty's apps. The AI recommends the ones that best fit your guide, but you are the one who chooses: you can tick as many as you like. Each one states whether it works without an AI key: in MedicinIA, the assessed part of an app must work without a key.", 'O catálogo tem seis tipos de atividade com IA, já testados em aplicações da Faculdade. A IA recomenda os que melhor se adaptam ao seu guia, mas é o próprio que escolhe: pode marcar todos os que quiser. Para cada um indica-se se funciona sem chave de IA: no MedicinIA, a parte avaliada de uma aplicação deve funcionar sem chave.'],
   /* JS */
   'No lo sé todavía': ["I don't know yet", 'Ainda não sei'],
   'Se enviarán unos {0} caracteres a {1}. Se han enmascarado {2} dato(s) personales.': ['About {0} characters will be sent to {1}. {2} personal data item(s) have been masked.', 'Serão enviados cerca de {0} caracteres para {1}. Foram mascarados {2} dado(s) pessoais.'],
@@ -1830,7 +1843,7 @@ const NAV = [
   ['Empezar', 'Prueba con el ejemplo: no necesita clave.'],
   ['Siguiente: extracción', 'Sube o pega la guía y pulsa «Extraer».'],
   ['Siguiente: patrones', 'Revisa lo extraído y pide patrones y preguntas.'],
-  ['Siguiente: entrevista', 'Lee por qué se propone cada patrón.'],
+  ['Siguiente: entrevista', 'Marca todos los patrones que quieras usar.'],
   ['Siguiente: ficha', 'Contesta todas las preguntas y genera la ficha.'],
   ['Siguiente: entrega', 'Decide cada punto de la ficha.'],
   ['Volver al inicio', 'Descarga el paquete y envíalo por correo.']
@@ -1840,7 +1853,7 @@ const GLOS = [
   ['¿Qué hace?', 'Convierte la guía docente de tu asignatura en la ficha de rediseño con IA del programa MedicinIA: qué atasca a tu alumnado, qué práctica falta, qué patrones de IA usar, cómo encaja la app en la evaluación y qué material aportas.'],
   ['¿Quién contesta?', 'El profesor o profesora responsable de la asignatura. Las preguntas que genera la IA son sobre lo que la guía no dice, y solo quien dirige la asignatura puede responderlas.'],
   ['Citas comprobadas', 'Cada dato extraído y cada punto de la ficha llevan una cita literal de tu guía o de tus respuestas. El código comprueba que la cita existe; lo que no se puede comprobar se marca con ⚠.'],
-  ['Patrones de MedicinIA', 'La IA solo puede proponer patrones de un catálogo cerrado de seis, ya probados en apps de la Facultad. Para cada uno se indica si funciona sin clave de IA: en MedicinIA, la parte evaluable de una app debe funcionar sin clave.'],
+  ['Patrones de MedicinIA', 'El catálogo tiene seis tipos de actividad con IA, ya probados en apps de la Facultad. La IA te recomienda los que mejor encajan con tu guía, pero eres tú quien elige: puedes marcar todos los que quieras. Para cada uno se indica si funciona sin clave de IA: en MedicinIA, la parte evaluable de una app debe funcionar sin clave.'],
   ['Tú decides', 'Aceptas, cambias o descartas cada punto. Solo lo aceptado o cambiado va a la ficha final, y queda registrado qué cambiaste.'],
   ['Privacidad', 'Tu guía y tus respuestas se guardan solo en este navegador. Al usar la IA, el texto sale hacia tu proveedor con correos, DNI y teléfonos enmascarados, y antes del primer envío ves lo que sale.'],
   ['Dictado por voz', 'El botón de micrófono usa el reconocimiento de voz de tu navegador. En Chrome y Edge el audio lo procesa el servicio de voz del navegador, no esta app. Si prefieres que no salga, escribe.'],
@@ -1848,7 +1861,7 @@ const GLOS = [
   ['Límites', 'La IA puede equivocarse al extraer o al proponer. La ficha es una propuesta de rediseño, no un informe de calidad ni una modificación oficial de la guía docente.']
 ];
 const MAIL_PROGRAMA = 'f.borras@umh.es';
-const S0 = () => ({guia: {nombre: '', texto: ''}, ext: null, diag: null, resp: {}, ficha: null, autor: {nombre: '', correo: '', orcid: '', conf: false}, reg: [], esEjemplo: false, guiaCambio: false, respCambio: false});
+const S0 = () => ({guia: {nombre: '', texto: ''}, ext: null, diag: null, sel: [], resp: {}, ficha: null, autor: {nombre: '', correo: '', orcid: '', conf: false}, reg: [], esEjemplo: false, guiaCambio: false, respCambio: false});
 let S = S0();
 let ENVIO_OK = false;
 const MAX_GUIA = 40000;
@@ -1857,7 +1870,7 @@ const MAX_GUIA = 40000;
 const ejemplo = () => EJ[LANG] || EJ.es;
 function aplicaEjemplo() {
   const e = ejemplo(); S = S0(); S.guia = {nombre: e.nombre, texto: e.guia};
-  S.ext = procesaExt(e.ext, e.guia); S.diag = procesaDiag(e.diag, S.ext, e.guia);
+  S.ext = procesaExt(e.ext, e.guia); S.diag = procesaDiag(e.diag, S.ext, e.guia); S.sel = ['paciente', 'lab'];
   for (const [k, v] of Object.entries(e.resp)) S.resp[k] = {o: [...v.o], x: v.x, nose: false};
   S.ficha = procesaFicha(e.ficha); S.esEjemplo = true;
 }
@@ -1961,7 +1974,7 @@ function respuestasTxt() {
 }
 const respondida = q => { const r = S.resp[q.id]; return !!r && (r.nose || (r.o || []).length > 0 || wc(r.x) >= 2); };
 function procesaFicha(raw) {
-  const guia = S.guia.texto, resp = respuestasTxt(), propuestos = new Set((S.diag?.patrones || []).map(p => p.id)), raIds = new Set((S.ext?.ra || []).map(r => r.id));
+  const guia = S.guia.texto, resp = respuestasTxt(), raIds = new Set((S.ext?.ra || []).map(r => r.id));
   const comprueba = it => { const f = it.fuente === 'guia' ? 'guia' : it.fuente === 'respuesta' ? 'respuesta' : ''; return {fuente: f, ok: f === 'guia' ? esFiel(guia, it.cita || '') : f === 'respuesta' ? esFiel(resp, it.cita || '') : false}; };
   const out = {};
   for (const b of BLOQUES) {
@@ -1969,9 +1982,9 @@ function procesaFicha(raw) {
     for (const it of raw[b] || []) {
       const base = {uid: uid('i'), cita: str(it.cita), ...comprueba(it), dec: null, edit: ''};
       if (b === 'patrones') {
-        const id = str(it.id).toLowerCase(); if (!PAT[id] || lista.some(x => x.id === id) || lista.length >= 3) continue;
+        const id = str(it.id).toLowerCase(); if (!PAT[id] || lista.some(x => x.id === id)) continue;
         const ra = (it.ra || []).map(str);
-        lista.push({...base, id, texto: str(it.actividad), ra: ra.filter(x => raIds.has(x)), raFuera: ra.filter(x => !raIds.has(x)), nuevo: !propuestos.has(id)});
+        lista.push({...base, id, texto: str(it.actividad), ra: ra.filter(x => raIds.has(x)), raFuera: ra.filter(x => !raIds.has(x)), noElegido: !(S.sel || []).includes(id)});
       } else {
         const texto = str(it.texto); if (!texto) continue;
         const x = {...base, texto};
@@ -1979,6 +1992,7 @@ function procesaFicha(raw) {
         lista.push(x);
       }
     }
+    if (b === 'patrones') (S.sel || []).forEach(id => { if (PAT[id] && !lista.some(x => x.id === id)) lista.push({uid: uid('i'), id, texto: '', ra: [], raFuera: [], cita: '', fuente: '', ok: false, dec: null, edit: '', sinActividad: true}); });
     out[b] = lista;
   }
   out.pendiente = (raw.pendiente || []).map(str).filter(Boolean);
@@ -1989,7 +2003,7 @@ const PROMPT_FICHA = (g, e, d, r) => `Eres asesor del programa MedicinIA. Redact
 Reglas:
 - Cada punto lleva "fuente" ("respuesta" o "guia") y una "cita" LITERAL copiada de esa fuente (de 3 a 25 palabras). Si no tienes cita, no incluyas el punto.
 - Da prioridad a lo que dice el responsable: si sus respuestas contradicen tu propuesta inicial, mandan sus respuestas.
-- Patrones: de 1 a 3, solo ids del CATÁLOGO, con la actividad concreta que hará el alumnado y los resultados de aprendizaje que trabaja.
+- Patrones: incluye exactamente los ELEGIDOS POR EL RESPONSABLE (uno por id, sin añadir otros), cada uno con la actividad concreta que hará el alumnado en esta asignatura y los resultados de aprendizaje que trabaja.
 - Evaluación: la IA nunca pone la nota; en MedicinIA, la parte evaluable de la app debe funcionar sin clave de IA. "peso_app" es el porcentaje de la nota que tendría la app (número) o null si no se ha decidido.
 - No inventes cifras, nombres ni materiales que no estén en la guía o en las respuestas. Lo que no esté claro va a "pendiente".
 CATÁLOGO:
@@ -2006,8 +2020,8 @@ ${INSTR_IDIOMA()}
 EXTRACCIÓN DE LA GUÍA:
 ${extResumen(e)}
 
-PATRONES PROPUESTOS ANTES DE LA ENTREVISTA:
-${JSON.stringify(d.patrones.map(p => ({id: p.id, por_que: p.por_que})))}
+PATRONES ELEGIDOS POR EL RESPONSABLE:
+${JSON.stringify((S.sel || []).map(id => ({id, nombre: PAT[id].n, recomendado_por_la_ia: d.patrones.find(p => p.id === id)?.por_que || null})))}
 
 RESPUESTAS DEL RESPONSABLE:
 ${r}
@@ -2105,25 +2119,33 @@ $('btnDiag').onclick = async () => {
   if (!S.ext) return toast(t('Primero extrae el contenido de la guía'));
   if (S.diag && Object.keys(S.resp).length && !confirm(t('Se generarán preguntas nuevas y se perderán tus respuestas. ¿Continuar?'))) return;
   const raw = await llamaIA('diagnostico', PROMPT_DIAG(guiaEnvio(), S.ext), 'estDiag', 'btnDiag'); if (!raw) return;
-  S.diag = procesaDiag(raw, S.ext, S.guia.texto); S.resp = {}; S.ficha = null; S.esEjemplo = false;
+  S.diag = procesaDiag(raw, S.ext, S.guia.texto); S.sel = S.diag.patrones.map(p => p.id); S.resp = {}; S.ficha = null; S.esEjemplo = false;
   await guardaYa(); go(3);
 };
 
 /* ── pantalla 3: patrones ── */
-function tarjetaPat(id, extra) {
+function tarjetaPat(id, extra, on) {
   const p = PAT[id], sc = p.sinClave;
-  return `<div class="card rd-pat"><h3 class="rd-h">${esc(t(p.n))} <span class="fa-chip ${sc === 'si' ? 'ok' : sc === 'parcial' ? 'aviso' : 'error'}">${esc(t(SIN_CLAVE[sc]))}</span></h3>
+  return `<div class="card rd-pat${on ? ' rd-on' : ''}"><h3 class="rd-h">${esc(t(p.n))} <span class="fa-chip ${sc === 'si' ? 'ok' : sc === 'parcial' ? 'aviso' : 'error'}">${esc(t(SIN_CLAVE[sc]))}</span></h3>
     <p class="muted rd-para">${esc(t('Para: {0}', t(p.para)))} · ${esc(t('Ya se usa en: {0}', p.ej))}</p>${extra}</div>`;
 }
 function pintaPat() {
   const d = S.diag;
   if (!d) { $('patOut').innerHTML = `<div class="card"><p class="empty">${esc(t('Aún no hay propuesta. Pídela en el paso anterior.'))}</p></div>`; return; }
-  $('patOut').innerHTML = `${d.pocos ? `<div class="aviso">${esc(t('La IA ha propuesto menos de dos patrones válidos del catálogo. Puedes seguir: en la entrevista y en la ficha podrás concretarlo.'))}</div>` : ''}
-  ${d.fuera.length ? `<div class="aviso">${esc(t('Se han descartado propuestas que no están en el catálogo de MedicinIA: {0}.', d.fuera.join(', ')))}</div>` : ''}
-  ${d.patrones.map(p => tarjetaPat(p.id, `<p>${esc(p.por_que)}</p><p class="rd-cita">${marca(p.ok)} ${p.ok ? '«' + esc(p.cita) + '»' : esc(t('La cita que dio la IA no aparece en tu guía: revisa esta justificación.'))}</p>
-    ${p.ra.length ? `<p class="muted">${esc(t('Resultados de aprendizaje: {0}', p.ra.join(', ')))}</p>` : ''}${p.raFuera.length ? `<p class="muted">⚠ ${esc(t('Resultados que no existen en la guía y se han quitado: {0}', p.raFuera.join(', ')))}</p>` : ''}`)).join('')}
+  const ids = [...d.patrones.map(p => p.id), ...Object.keys(PAT).filter(id => !d.patrones.some(p => p.id === id))];
+  $('patOut').innerHTML = `<div class="card rd-prog"><b>${esc(t('{0} de {1} patrones elegidos', S.sel.length, Object.keys(PAT).length))}</b><p class="help" style="margin:0">${esc(t('La IA recomienda los que encajan mejor con tu guía, pero eliges tú: marca todos los que quieras usar en tu asignatura.'))}</p></div>
+  ${d.fuera.length ? `<div class="aviso">${esc(t('La IA propuso tipos que no están en el catálogo de MedicinIA y no se han tenido en cuenta: {0}.', d.fuera.join(', ')))}</div>` : ''}
+  ${ids.map(id => { const p = d.patrones.find(x => x.id === id), on = S.sel.includes(id);
+    return tarjetaPat(id, `${p ? `<p><span class="fa-chip ok">${esc(t('Recomendado por la IA'))}</span> ${esc(p.por_que)}</p><p class="rd-cita">${marca(p.ok)} ${p.ok ? '«' + esc(p.cita) + '»' : esc(t('La cita que dio la IA no aparece en tu guía: revisa esta justificación.'))}</p>
+      ${p.ra.length ? `<p class="muted">${esc(t('Resultados de aprendizaje: {0}', p.ra.join(', ')))}</p>` : ''}${p.raFuera.length ? `<p class="muted">⚠ ${esc(t('Resultados que no existen en la guía y se han quitado: {0}', p.raFuera.join(', ')))}</p>` : ''}` : ''}
+      <label class="fa-chk rd-elige"><input type="checkbox" data-pat="${id}" ${on ? 'checked' : ''}> <span>${esc(t('Lo quiero en mi asignatura'))}</span></label>`, on); }).join('')}
   ${d.huecos.length ? `<div class="card"><h3>${esc(t('Lo que la guía no dice'))}</h3><ul class="rd-ul">${d.huecos.map(h => `<li>${h.bloque ? `<b>${esc(t(BLOQUE_N[h.bloque]))}:</b> ` : ''}${esc(h.que_falta)}</li>`).join('')}</ul><p class="help">${esc(t('Sobre esto te preguntará la entrevista: {0} preguntas.', d.preguntas.length))}</p></div>` : ''}`;
 }
+$('patOut').addEventListener('change', e => {
+  const id = e.target.dataset.pat; if (!id || !PAT[id]) return;
+  S.sel = e.target.checked ? [...new Set([...S.sel, id])] : S.sel.filter(x => x !== id);
+  S.esEjemplo = false; if (S.ficha) S.respCambio = true; guardaYa(); const y = window.scrollY; pintaPat(); window.scrollTo(0, y);
+});
 
 /* ── pantalla 4: entrevista ── */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2170,6 +2192,7 @@ $('entOut').addEventListener('click', e => {
 });
 $('btnFicha').onclick = async () => {
   const d = S.diag; if (!d) return toast(t('Aún no hay preguntas. Pide la propuesta en el paso 2.'));
+  if (!(S.sel || []).length) { go(3); return toast(t('Elige al menos un patrón para tu asignatura')); }
   const faltan = d.preguntas.filter(q => !respondida(q));
   if (faltan.length) { const el = $('entOut').querySelector(`[data-q="${CSS.escape(faltan[0].id)}"]`); if (el) el.scrollIntoView({block: 'center'}); return toast(t('Faltan {0} preguntas por contestar. Si no sabes una, marca «No lo sé todavía».', faltan.length), 6000); }
   if (S.ficha && S.ficha[BLOQUES[0]].some(x => x.dec) && !confirm(t('Se generará una ficha nueva y se perderán tus decisiones. ¿Continuar?'))) return;
@@ -2180,7 +2203,7 @@ $('btnFicha').onclick = async () => {
 
 /* ── pantalla 5: ficha con decisión por punto ── */
 const itemsFicha = () => S.ficha ? BLOQUES.flatMap(b => S.ficha[b].map(it => ({b, it}))) : [];
-const quedan = it => it.dec === 'acepto' || (it.dec === 'cambio' && it.edit.trim());
+const quedan = it => (it.dec === 'acepto' && it.texto) || (it.dec === 'cambio' && it.edit.trim());
 const textoFinal = it => it.dec === 'cambio' && it.edit.trim() ? it.edit.trim() : it.texto;
 function etiquetaFuente(it) { return it.ok ? (it.fuente === 'guia' ? t('Cita comprobada en tu guía') : t('Cita comprobada en tus respuestas')) : t('Sin cita comprobada: revísalo'); }
 function pintaFicha() {
@@ -2189,7 +2212,7 @@ function pintaFicha() {
   const todos = itemsFicha(), dec = todos.filter(x => x.it.dec).length;
   const avisosPat = f.patrones.filter(p => p.dec !== 'descarto' && PAT[p.id].sinClave !== 'si');
   const pesoEval = f.evaluacion.some(x => x.dec !== 'descarto' && x.peso > 0);
-  $('ficOut').innerHTML = `${S.respCambio ? `<div class="aviso">${esc(t('Has cambiado respuestas después de generar la ficha: vuelve a generarla para que las recoja.'))}</div>` : ''}
+  $('ficOut').innerHTML = `${S.respCambio ? `<div class="aviso">${esc(t('Has cambiado respuestas o patrones después de generar la ficha: vuelve a generarla para que los recoja.'))}</div>` : ''}
   <div class="card rd-prog"><b>${esc(t('{0} de {1} puntos decididos', dec, todos.length))}</b><span class="rd-bar"><span style="width:${todos.length ? Math.round(dec / todos.length * 100) : 0}%"></span></span>
     <div class="actions"><button class="btn btn-ghost btn-sm" id="btnAceptaOk" type="button">${esc(t('Aceptar todo lo comprobado que falte por decidir'))}</button></div></div>
   ${(f.nuevos || []).length ? `<div class="aviso">${esc(t('Cifras que no están ni en tu guía ni en tus respuestas: {0}. Revísalas.', f.nuevos.join(', ')))}</div>` : ''}
@@ -2199,17 +2222,17 @@ function pintaFicha() {
   ${f.pendiente.length ? `<div class="card"><h3>${esc(t('Pendiente de concretar'))}</h3><ul class="rd-ul">${f.pendiente.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}`;
 }
 function itemHTML(b, it) {
-  const tit = b === 'patrones' ? `<b>${esc(t(PAT[it.id].n))}</b> — ${esc(it.texto)}${it.ra.length ? ` <small class="muted">(${esc(it.ra.join(', '))})</small>` : ''}` : esc(it.texto) + (b === 'evaluacion' && it.peso !== null ? ` <span class="fa-chip">${esc(t('Peso de la app: {0} %', nf(it.peso)))}</span>` : '');
-  const btn = (v, txt) => `<button class="btn btn-sm ${it.dec === v ? 'btn-primary' : 'btn-ghost'}" type="button" data-dec="${v}" aria-pressed="${it.dec === v}">${esc(t(txt))}</button>`;
+  const tit = b === 'patrones' ? `<b>${esc(t(PAT[it.id].n))}</b> — ${it.texto ? esc(it.texto) : '<i>' + esc(t('La IA no ha concretado la actividad: pulsa «Cambiar» y escríbela.')) + '</i>'}${it.ra.length ? ` <small class="muted">(${esc(it.ra.join(', '))})</small>` : ''}` : esc(it.texto) + (b === 'evaluacion' && it.peso !== null ? ` <span class="fa-chip">${esc(t('Peso de la app: {0} %', nf(it.peso)))}</span>` : '');
+  const btn = (v, txt) => (v === 'acepto' && !it.texto) ? '' : `<button class="btn btn-sm ${it.dec === v ? 'btn-primary' : 'btn-ghost'}" type="button" data-dec="${v}" aria-pressed="${it.dec === v}">${esc(t(txt))}</button>`;
   return `<div class="rd-item rd-${it.dec || 'nada'}" data-uid="${it.uid}">
     <p class="rd-txt">${it.ok ? '✓' : '⚠'} ${tit}</p>
-    <p class="rd-cita"><small class="muted">${esc(etiquetaFuente(it))}${it.cita ? ': «' + esc(it.cita) + '»' : ''}</small>${b === 'patrones' && it.nuevo ? ` <small class="muted">· ${esc(t('no estaba entre los propuestos antes de la entrevista'))}</small>` : ''}</p>
+    <p class="rd-cita"><small class="muted">${esc(etiquetaFuente(it))}${it.cita ? ': «' + esc(it.cita) + '»' : ''}</small>${b === 'patrones' && it.noElegido ? ` <small class="muted">· ${esc(t('no lo elegiste en el paso 3'))}</small>` : ''}</p>
     <div class="rd-decs" role="group" aria-label="${esc(t('Decisión'))}">${btn('acepto', 'Aceptar')}${btn('cambio', 'Cambiar')}${btn('descarto', 'Descartar')}</div>
     ${it.dec === 'cambio' ? `<div class="field rd-f"><label for="ed_${it.uid}">${esc(t('Tu versión'))}</label><textarea id="ed_${it.uid}" rows="2" data-edit="1">${esc(it.edit || it.texto)}</textarea></div>` : ''}</div>`;
 }
 const itemDe = el => { const d = el.closest('[data-uid]'); return d ? itemsFicha().find(x => x.it.uid === d.dataset.uid)?.it : null; };
 $('ficOut').addEventListener('click', e => {
-  if (e.target.closest('#btnAceptaOk')) { itemsFicha().forEach(({it}) => { if (!it.dec && it.ok) it.dec = 'acepto'; }); guardaYa(); const y = window.scrollY; pintaFicha(); window.scrollTo(0, y); return; }
+  if (e.target.closest('#btnAceptaOk')) { itemsFicha().forEach(({it}) => { if (!it.dec && it.ok && it.texto) it.dec = 'acepto'; }); guardaYa(); const y = window.scrollY; pintaFicha(); window.scrollTo(0, y); return; }
   const b = e.target.closest('[data-dec]'); if (!b) return; const it = itemDe(b); if (!it) return;
   it.dec = b.dataset.dec; if (it.dec === 'cambio' && !it.edit) it.edit = it.texto; S.esEjemplo = false; guardaYa();
   const y = window.scrollY; pintaFicha(); window.scrollTo(0, y);
@@ -2314,6 +2337,7 @@ $('btnMail').onclick = () => {
 const CAN_NEXT = i => {
   if (i === 1 && !S.ext) return t('Primero extrae el contenido de la guía');
   if (i === 2 && !S.diag) return t('Pide primero la propuesta de patrones y preguntas');
+  if (i === 3 && !(S.sel || []).length) return t('Elige al menos un patrón para tu asignatura');
   if (i === 4 && !S.ficha) return t('Contesta todas las preguntas y genera la ficha');
   if (i === 5 && itemsFicha().some(({it}) => !it.dec)) return t('Decide todos los puntos de la ficha antes de enviarla.');
   return true;
