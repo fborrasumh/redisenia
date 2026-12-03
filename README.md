@@ -17,7 +17,7 @@ RediseñIA es la app de entrada del programa **MedicinIA** (Facultad de Medicina
 3. **Patrones.** El catálogo de MedicinIA tiene seis tipos de actividad con IA (paciente simulado con voz, tutor de pistas, laboratorio o simulador determinista, diagnóstico por imagen, feedback con rúbrica, repetición espaciada). La IA recomienda los que mejor encajan con la guía, con una cita que lo justifica, y **el responsable elige todos los que quiera**. El código no tiene en cuenta los tipos que la IA invente fuera del catálogo ni los resultados de aprendizaje que no existen, y marca las justificaciones sin cita comprobada.
 4. **Entrevista.** La IA pregunta solo lo que la guía no dice, en cinco bloques: puntos críticos, práctica que la clase no puede dar, patrones, encaje en la evaluación y material propio. Si falta un bloque, el código añade una pregunta de reserva. Contesta el responsable de la asignatura (con opciones, texto libre, dictado por voz o «No lo sé todavía»).
 5. **Ficha.** La IA redacta la ficha con la guía, las respuestas y los patrones elegidos (si no concreta la actividad de alguno, el código lo añade para que el responsable la escriba); cada punto lleva una cita que el código comprueba en la guía o en las respuestas, y se avisan las cifras nuevas. El responsable acepta, cambia o descarta cada punto. Se avisa cuando un patrón necesita clave de IA, porque en MedicinIA la parte evaluable debe funcionar sin clave.
-6. **Entrega.** Firma del responsable (nombre, correo y ORCID con dígito de control comprobado), ficha en Word, especificación en Markdown para construir la app con forja-app-builder, ficha en JSON, ZIP con todo y correo preparado al programa.
+6. **Entrega.** Firma del responsable (nombre, correo y ORCID con dígito de control comprobado), ficha en Word, especificación en Markdown para construir la app con forja-app-builder, ficha en JSON, ZIP con todo y **envío en un clic** al programa (correo @umh.es; la ficha, la guía y la especificación llegan a la hoja de control de la coordinación). El correo con el ZIP queda como alternativa. El responsable confirma que acepta figurar como coautor de su app y su publicación con licencia MIT.
 
 El botón «Ver un ejemplo» recorre todo el proceso con una asignatura ficticia, sin clave de IA, en los tres idiomas.
 
@@ -34,7 +34,7 @@ La guía, las respuestas, la ficha y la clave se guardan solo en el navegador (I
 - La IA puede extraer mal o proponer patrones poco adecuados; el código solo comprueba que las citas existen, no que la interpretación sea correcta. El responsable revisa y decide cada punto.
 - La ficha es una propuesta de rediseño, no un informe de calidad ni una modificación oficial de la guía docente.
 - Los PDF escaneados sin texto no se leen: hay que pegar el texto.
-- No hay servidor: el envío al programa se hace adjuntando el ZIP a un correo; el navegador no puede adjuntarlo solo.
+- El envío en un clic va a un servicio de Google Apps Script de la coordinación del programa, que guarda la ficha en su Google Drive. Envía el nombre, el correo y el ORCID del responsable, la guía docente, las respuestas y la ficha; no envía la clave de IA.
 - Probada con IA simulada (incluidas citas inventadas, patrones fuera de catálogo, pesos erróneos y errores de saldo); no se ha probado todavía con una clave real ni con guías docentes reales de la UMH.
 
 ## Autoría

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0F2237">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; media-src blob: data:; connect-src https://api.openai.com https://generativelanguage.googleapis.com https://api.anthropic.com; worker-src blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; media-src blob: data:; connect-src https://api.openai.com https://generativelanguage.googleapis.com https://api.anthropic.com https://script.google.com https://script.googleusercontent.com; worker-src blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Fernando Borrás Rocher">
 <meta name="description" content="De la guía docente a la ficha de rediseño con IA de tu asignatura">
 <title>RediseñIA · De la guía docente a la ficha de rediseño con IA de tu asignatura</title><link rel="preconnect" href="https://fonts.googleapis.com">
@@ -410,6 +410,7 @@ fieldset.rd-q{border:1.5px solid var(--linea);margin:0 0 14px;min-width:0}fields
 .rd-decs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.rd-decs .btn{min-height:40px}
 .okbox{margin-bottom:14px}.card .aviso{margin-top:12px}
 .rd-pat.rd-on{border:2px solid var(--forjado)}.rd-elige{margin-top:10px;font-weight:700}
+.rd-alt{margin-top:14px}.rd-alt summary{cursor:pointer;font-weight:600;color:var(--gris);min-height:44px;display:flex;align-items:center}
 </style></head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -544,13 +545,16 @@ fieldset.rd-q{border:1.5px solid var(--linea);margin:0 0 14px;min-width:0}fields
 <section class="screen" data-step="6">
   <header class="sh" style="--c:#6B4FD8"><div class="sh-ico"><svg class="i"><use href="#i-download"/></svg></div><div><p class="sh-step" data-i18n="s.paso6">Paso 6 de 6</p><h2 data-i18n="s.entr.t">Envía tu ficha</h2><p class="sh-lede" data-i18n="s.entr.lede">Firma la ficha, descarga el paquete y envíalo al programa MedicinIA. Con él se construirá la app de tu asignatura.</p></div></header>
   <div class="card"><h3 data-i18n="s.resp.t">Responsable de la asignatura</h3>
-    <div class="grid3"><div class="field"><label for="aNombre" data-i18n="s.nombre">Nombre y apellidos</label><input type="text" id="aNombre" autocomplete="name"></div><div class="field"><label for="aCorreo" data-i18n="s.correo">Correo</label><input type="text" id="aCorreo" autocomplete="email"></div><div class="field"><label for="aOrcid" data-i18n="s.orcid">ORCID (opcional)</label><input type="text" id="aOrcid" placeholder="0000-0000-0000-0000"></div></div>
+    <div class="grid3"><div class="field"><label for="aNombre" data-i18n="s.nombre">Nombre y apellidos</label><input type="text" id="aNombre" autocomplete="name"></div><div class="field"><label for="aCorreo" data-i18n="s.correo">Correo de la UMH</label><input type="text" id="aCorreo" autocomplete="email"></div><div class="field"><label for="aOrcid" data-i18n="s.orcid">ORCID (opcional)</label><input type="text" id="aOrcid" placeholder="0000-0000-0000-0000"></div></div>
     <p class="help" id="orcidInfo" role="status"></p>
-    <label class="fa-chk"><input type="checkbox" id="aConf"> <span data-i18n="s.conf">Soy responsable de esta asignatura, he contestado yo las preguntas y he revisado la ficha.</span></label>
+    <label class="fa-chk"><input type="checkbox" id="aConf"> <span data-i18n="s.conf">Soy responsable de esta asignatura, he contestado yo las preguntas y he revisado la ficha. Acepto figurar como coautor de la app y que se publique con licencia MIT.</span></label>
   </div>
   <div class="card"><h3 data-i18n="Descargar">Descargar</h3><div class="actions" style="margin-top:0"><button class="btn btn-primary" id="btnZip" type="button"><svg class="i"><use href="#i-archive"/></svg><span data-i18n="s.zip">Paquete completo (ZIP)</span></button><button class="btn btn-word" id="btnWord" type="button"><svg class="i"><use href="#i-doc"/></svg><span data-i18n="s.word">Ficha en Word</span></button><button class="btn btn-ghost" id="btnSpec" type="button" data-i18n="s.spec">Especificación (.md)</button><button class="btn btn-ghost" id="btnJson" type="button">JSON</button></div>
     <p class="help" data-i18n="s.zip.help">El paquete contiene la ficha en Word, la especificación para construir la app, la ficha en JSON y el texto de la guía.</p></div>
-  <div class="card"><h3 data-i18n="s.enviar.t">Enviar al programa MedicinIA</h3><p class="help" data-i18n="s.enviar.help">Se abrirá tu correo con el mensaje preparado. Adjunta el ZIP que acabas de descargar: el navegador no puede adjuntarlo por ti.</p><div class="actions"><button class="btn btn-primary" id="btnMail" type="button"><svg class="i"><use href="#i-mail"/></svg><span data-i18n="s.mail">Abrir el correo</span></button></div></div>
+  <div class="card"><h3 data-i18n="s.enviar.t">Enviar al programa MedicinIA</h3><p class="help" data-i18n="s.enviar1.help">Un clic: la ficha llega al registro del programa. Si cambias algo, puedes volver a enviarla y contará la última.</p>
+    <div class="actions"><button class="btn btn-primary" id="btnEnviar" type="button"><svg class="i"><use href="#i-check"/></svg><span data-i18n="s.enviar1">Enviar la ficha</span></button></div>
+    <p class="help" id="estEnvio" role="status" aria-live="polite"></p>
+    <details class="rd-alt"><summary data-i18n="s.alt">¿No funciona el envío? Mándala por correo</summary><p class="help" data-i18n="s.enviar.help">Se abrirá tu correo con el mensaje preparado. Adjunta el ZIP que acabas de descargar: el navegador no puede adjuntarlo por ti.</p><div class="actions"><button class="btn btn-ghost" id="btnMail" type="button"><svg class="i"><use href="#i-mail"/></svg><span data-i18n="s.mail">Abrir el correo</span></button></div></details></div>
   <div class="card"><h3 data-i18n="s.prev">Vista previa de la especificación</h3><pre class="fa-pre" id="specPrev"></pre></div>
 </section>
 </main>
@@ -1385,8 +1389,8 @@ const _T = {
   's.genficha': ['Generate the sheet', 'Gerar a ficha'],
   's.fic.t': ['Your redesign sheet', 'A sua ficha de redesenho'], 's.fic.lede': ['Decide each point: accept, change or discard. Only what you accept or change goes into the final sheet.', 'Decida cada ponto: aceitar, alterar ou descartar. Só o que aceitar ou alterar vai para a ficha final.'],
   's.entr.t': ['Send your sheet', 'Envie a sua ficha'], 's.entr.lede': ['Sign the sheet, download the package and send it to the MedicinIA programme. The app for your subject will be built from it.', 'Assine a ficha, descarregue o pacote e envie-o ao programa MedicinIA. Com ele será construída a aplicação da sua disciplina.'],
-  's.resp.t': ['Person in charge of the subject', 'Responsável da disciplina'], 's.nombre': ['Full name', 'Nome completo'], 's.correo': ['E-mail', 'E-mail'], 's.orcid': ['ORCID (optional)', 'ORCID (opcional)'],
-  's.conf': ['I am in charge of this subject, I answered the questions myself and I have reviewed the sheet.', 'Sou responsável por esta disciplina, respondi eu às perguntas e revi a ficha.'],
+  's.resp.t': ['Person in charge of the subject', 'Responsável da disciplina'], 's.nombre': ['Full name', 'Nome completo'], 's.correo': ['UMH e-mail', 'E-mail da UMH'], 's.orcid': ['ORCID (optional)', 'ORCID (opcional)'],
+  's.conf': ['I am in charge of this subject, I answered the questions myself and I have reviewed the sheet. I agree to be listed as a co-author of the app and to its publication under the MIT licence.', 'Sou responsável por esta disciplina, respondi eu às perguntas e revi a ficha. Aceito figurar como coautor da app e que seja publicada com licença MIT.'],
   's.zip': ['Full package (ZIP)', 'Pacote completo (ZIP)'], 's.word': ['Sheet in Word', 'Ficha em Word'], 's.spec': ['Specification (.md)', 'Especificação (.md)'],
   's.zip.help': ['The package contains the sheet in Word, the specification for building the app, the sheet in JSON and the text of the guide.', 'O pacote contém a ficha em Word, a especificação para construir a aplicação, a ficha em JSON e o texto do guia.'],
   's.enviar.t': ['Send to the MedicinIA programme', 'Enviar ao programa MedicinIA'], 's.enviar.help': ['Your e-mail will open with the message ready. Attach the ZIP you have just downloaded: the browser cannot attach it for you.', 'O seu e-mail abrirá com a mensagem preparada. Anexe o ZIP que acabou de descarregar: o navegador não o pode anexar por si.'],
@@ -1405,6 +1409,19 @@ const _T = {
   'no lo elegiste en el paso 3': ['you did not choose it in step 3', 'não o escolheu no passo 3'],
   'Has cambiado respuestas o patrones después de generar la ficha: vuelve a generarla para que los recoja.': ['You changed answers or patterns after generating the sheet: generate it again so that it includes them.', 'Alterou respostas ou padrões depois de gerar a ficha: volte a gerá-la para que os inclua.'],
   'El catálogo tiene seis tipos de actividad con IA, ya probados en apps de la Facultad. La IA te recomienda los que mejor encajan con tu guía, pero eres tú quien elige: puedes marcar todos los que quieras. Para cada uno se indica si funciona sin clave de IA: en MedicinIA, la parte evaluable de una app debe funcionar sin clave.': ["The catalogue has six types of AI activity, already tested in the Faculty's apps. The AI recommends the ones that best fit your guide, but you are the one who chooses: you can tick as many as you like. Each one states whether it works without an AI key: in MedicinIA, the assessed part of an app must work without a key.", 'O catálogo tem seis tipos de atividade com IA, já testados em aplicações da Faculdade. A IA recomenda os que melhor se adaptam ao seu guia, mas é o próprio que escolhe: pode marcar todos os que quiser. Para cada um indica-se se funciona sem chave de IA: no MedicinIA, a parte avaliada de uma aplicação deve funcionar sem chave.'],
+  /* v1.1.0: envío de un clic */
+  's.enviar1.help': ['One click: the sheet reaches the programme register. If you change anything, you can send it again and the latest one counts.', 'Um clique: a ficha chega ao registo do programa. Se alterar algo, pode voltar a enviá-la e conta a última.'],
+  's.enviar1': ['Send the sheet', 'Enviar a ficha'], 's.alt': ['Sending does not work? Send it by e-mail', 'O envio não funciona? Envie-a por e-mail'],
+  'La ficha es demasiado grande.': ['The sheet is too large.', 'A ficha é demasiado grande.'], 'La ficha no se ha podido leer.': ['The sheet could not be read.', 'Não foi possível ler a ficha.'],
+  'La ficha no tiene el formato esperado.': ['The sheet does not have the expected format.', 'A ficha não tem o formato esperado.'],
+  'Faltan el código, el nombre de la asignatura o tu nombre.': ['The code, the subject name or your name is missing.', 'Faltam o código, o nome da disciplina ou o seu nome.'],
+  'El correo debe ser de la UMH (@umh.es).': ['The e-mail address must be a UMH one (@umh.es).', 'O e-mail deve ser da UMH (@umh.es).'],
+  'Demasiados envíos de esta asignatura en la última hora. Inténtalo más tarde.': ['Too many submissions for this subject in the last hour. Try again later.', 'Demasiados envios desta disciplina na última hora. Tente mais tarde.'],
+  'El servicio de recepción ha fallado. Inténtalo más tarde o envíala por correo.': ['The receiving service has failed. Try again later or send it by e-mail.', 'O serviço de receção falhou. Tente mais tarde ou envie-a por e-mail.'],
+  'El envío directo aún no está configurado: usa el correo.': ['Direct sending is not configured yet: use e-mail.', 'O envio direto ainda não está configurado: use o e-mail.'],
+  'Ficha enviada el {0} (registro n.º {1}). Si cambias algo, vuelve a enviarla: contará la última.': ['Sheet sent on {0} (record no. {1}). If you change anything, send it again: the latest one counts.', 'Ficha enviada em {0} (registo n.º {1}). Se alterar algo, volte a enviá-la: conta a última.'],
+  'Enviando la ficha…': ['Sending the sheet…', 'A enviar a ficha…'], 'Ficha recibida por el programa MedicinIA.': ['Sheet received by the MedicinIA programme.', 'Ficha recebida pelo programa MedicinIA.'],
+  'No se ha podido conectar con el servicio. Revisa la conexión o envíala por correo.': ['Could not connect to the service. Check your connection or send it by e-mail.', 'Não foi possível ligar ao serviço. Verifique a ligação ou envie-a por e-mail.'],
   /* JS */
   'No lo sé todavía': ["I don't know yet", 'Ainda não sei'],
   'Se enviarán unos {0} caracteres a {1}. Se han enmascarado {2} dato(s) personales.': ['About {0} characters will be sent to {1}. {2} personal data item(s) have been masked.', 'Serão enviados cerca de {0} caracteres para {1}. Foram mascarados {2} dado(s) pessoais.'],
@@ -1465,7 +1482,7 @@ const _T = {
   'Uso de la IA': ['Use of AI', 'Uso da IA'], 'ejemplo sin IA': ['example without AI', 'exemplo sem IA'],
   'Especificación para forja-app-builder': ['Specification for forja-app-builder', 'Especificação para forja-app-builder'],
   'Construye con la skill forja-app-builder, en modo asignatura, la app de la asignatura {0} {1} ({2}, {3}, {4} ECTS) a partir de su guía docente (guia-docente.txt) y de esta ficha de rediseño del programa MedicinIA.': ['Using the forja-app-builder skill in subject mode, build the app for the subject {0} {1} ({2}, {3}, {4} ECTS) from its course guide (guia-docente.txt) and from this MedicinIA programme redesign sheet.', 'Construa com a skill forja-app-builder, em modo disciplina, a aplicação da disciplina {0} {1} ({2}, {3}, {4} ECTS) a partir do seu guia (guia-docente.txt) e desta ficha de redesenho do programa MedicinIA.'],
-  'Responsable y coautoría': ['Person in charge and co-authorship', 'Responsável e coautoria'], 'Conformidad con la licencia MIT: pendiente de confirmar.': ['Agreement with the MIT licence: to be confirmed.', 'Concordância com a licença MIT: por confirmar.'],
+  'Responsable y coautoría': ['Person in charge and co-authorship', 'Responsável e coautoria'], 'Conformidad con la licencia MIT y con la coautoría: confirmada por el responsable.': ['Agreement with the MIT licence and co-authorship: confirmed by the person in charge.', 'Concordância com a licença MIT e a coautoria: confirmada pelo responsável.'], 'Conformidad con la licencia MIT: pendiente de confirmar.': ['Agreement with the MIT licence: to be confirmed.', 'Concordância com a licença MIT: por confirmar.'],
   'Evaluación según la guía': ['Assessment according to the guide', 'Avaliação segundo o guia'], 'Resultados de aprendizaje (literales de la guía)': ['Learning outcomes (verbatim from the guide)', 'Resultados de aprendizagem (literais do guia)'],
   'Reglas del programa MedicinIA': ['MedicinIA programme rules', 'Regras do programa MedicinIA'], 'Idiomas: español (por defecto), inglés y portugués.': ['Languages: Spanish (default), English and Portuguese.', 'Idiomas: espanhol (por omissão), inglês e português.'],
   'Cada estudiante usa su propia clave de IA; la parte evaluable funciona sin clave.': ['Each student uses their own AI key; the assessed part works without a key.', 'Cada estudante usa a sua própria chave de IA; a parte avaliada funciona sem chave.'],
@@ -1527,6 +1544,10 @@ Object.assign(I18N.pt, {'title': "RediseñIA · Do guia da unidade curricular à
 
 /* ══ Datos de RediseñIA: catálogo de patrones de MedicinIA, bloques de la ficha, preguntas de reserva y ejemplo ficticio ══
    Los nombres y descripciones se escriben en español y se traducen al pintar con t(). */
+
+/* Servicio que recibe las fichas (Google Apps Script del programa, URL terminada en /exec). Vacío: solo se ofrece el correo. */
+let ENVIO_URL = 'https://script.google.com/macros/s/AKfycbzAlgbIgOVg9YyXIPZUIOU1WXy2nxeSLz1rHAXD7DlljEjrUd063TpbuiE0gggbsjvhwA/exec';
+const DOMINIO_CORREO = '@umh.es';
 
 /* Catálogo cerrado de patrones (programa MedicinIA). sinClave: 'si' | 'parcial' | 'no' → si la parte evaluable puede funcionar sin clave de IA. */
 const PAT = {
@@ -1861,7 +1882,7 @@ const GLOS = [
   ['Límites', 'La IA puede equivocarse al extraer o al proponer. La ficha es una propuesta de rediseño, no un informe de calidad ni una modificación oficial de la guía docente.']
 ];
 const MAIL_PROGRAMA = 'f.borras@umh.es';
-const S0 = () => ({guia: {nombre: '', texto: ''}, ext: null, diag: null, sel: [], resp: {}, ficha: null, autor: {nombre: '', correo: '', orcid: '', conf: false}, reg: [], esEjemplo: false, guiaCambio: false, respCambio: false});
+const S0 = () => ({guia: {nombre: '', texto: ''}, ext: null, diag: null, sel: [], resp: {}, enviada: null, ficha: null, autor: {nombre: '', correo: '', orcid: '', conf: false}, reg: [], esEjemplo: false, guiaCambio: false, respCambio: false});
 let S = S0();
 let ENVIO_OK = false;
 const MAX_GUIA = 40000;
@@ -2243,7 +2264,7 @@ $('ficOut').addEventListener('input', e => { if (!e.target.dataset.edit) return;
 /* ── pantalla 6: entrega ── */
 function pintaEntrega() {
   const a = S.autor; $('aNombre').value = a.nombre; $('aCorreo').value = a.correo; $('aOrcid').value = a.orcid; $('aConf').checked = !!a.conf;
-  pintaOrcid(); $('specPrev').textContent = S.ficha ? especificacion() : t('Aún no hay ficha.');
+  pintaOrcid(); pintaEnvio(); $('specPrev').textContent = S.ficha ? especificacion() : t('Aún no hay ficha.');
 }
 function pintaOrcid() { const o = S.autor.orcid.trim(); $('orcidInfo').textContent = !o ? '' : orcidOk(o) ? t('ORCID válido.') : t('El ORCID no es válido: revisa los 16 dígitos.'); }
 [['aNombre', 'nombre'], ['aCorreo', 'correo'], ['aOrcid', 'orcid']].forEach(([id, k]) => $(id).addEventListener('input', e => { S.autor[k] = e.target.value; guarda(); if (k === 'orcid') pintaOrcid(); if (S.ficha) $('specPrev').textContent = especificacion(); }));
@@ -2293,7 +2314,7 @@ ${t('Construye con la skill forja-app-builder, en modo asignatura, la app de la 
 
 ## ${t('Responsable y coautoría')}
 - ${S.autor.nombre || t('pendiente')}${S.autor.correo ? ', ' + S.autor.correo : ''} · ORCID ${orcidTxt()}
-- ${t('Conformidad con la licencia MIT: pendiente de confirmar.')}
+- ${S.autor.conf ? t('Conformidad con la licencia MIT y con la coautoría: confirmada por el responsable.') : t('Conformidad con la licencia MIT: pendiente de confirmar.')}
 
 ${seccionesFicha()}
 
@@ -2315,7 +2336,7 @@ ${S.ficha.pendiente.length ? S.ficha.pendiente.map(x => '- ' + x).join('\n') : '
 }
 const fichaJson = () => JSON.stringify({formato: 'redisenia/1', app: APP_NAME, idioma: LANG, fecha: new Date().toISOString(), responsable: S.autor, asignatura: S.ext.asig, ra: S.ext.ra, evaluacion: S.ext.evaluacion,
   ficha: Object.fromEntries(BLOQUES.map(b => [b, S.ficha[b].map(it => ({...it, texto_final: quedan(it) ? textoFinal(it) : null}))])), pendiente: S.ficha.pendiente,
-  preguntas: S.diag ? S.diag.preguntas.map(q => ({id: q.id, bloque: q.bloque, texto: txtPregunta(q), opciones: q.opciones, respuesta: S.resp[q.id] || null})) : [], registro: S.reg}, null, 2);
+  preguntas: S.diag ? S.diag.preguntas.map(q => ({id: q.id, bloque: q.bloque, texto: txtPregunta(q), opciones: q.opciones, respuesta: S.resp[q.id] || null})) : [], registro: S.reg, conformidad_mit: !!S.autor.conf, especificacion: especificacion(), guia_texto: S.guia.texto}, null, 2);
 const wordFicha = () => wordDeMarkdown(fichaMd(), {kicker: t('Programa MedicinIA · Facultad de Medicina UMH'), titulo: t('Ficha de rediseño con IA'), subtitulo: `${S.ext.asig.codigo} ${S.ext.asig.nombre} · ${new Date().toLocaleDateString(locale())}`, pie: t('Generado con {0}. La IA propone; el código comprueba las citas; el responsable decide cada punto.', APP_NAME)});
 function exige() { const ok = listo(); if (ok !== true) { toast(ok, 6000); return false; } return true; }
 $('btnWord').onclick = async () => { if (!exige()) return; try { dl(ficheroBase() + '.docx', await wordFicha()); } catch (e) { toast(e.message, 7000); } };
@@ -2325,6 +2346,23 @@ $('btnZip').onclick = async () => {
   if (!exige()) return;
   try { dl(ficheroBase() + '.zip', await zipDe({[ficheroBase() + '.docx']: await wordFicha(), 'especificacion.md': especificacion(), 'ficha.json': fichaJson(), 'guia-docente.txt': S.guia.texto})); toast(t('Paquete descargado. Ahora ábrelo en el correo y adjúntalo.'), 6000); }
   catch (e) { toast(e.message, 7000); }
+};
+const ERR_ENVIO = {tamano: 'La ficha es demasiado grande.', json: 'La ficha no se ha podido leer.', formato: 'La ficha no tiene el formato esperado.', faltan_datos: 'Faltan el código, el nombre de la asignatura o tu nombre.', correo: 'El correo debe ser de la UMH (@umh.es).', limite: 'Demasiados envíos de esta asignatura en la última hora. Inténtalo más tarde.', servidor: 'El servicio de recepción ha fallado. Inténtalo más tarde o envíala por correo.'};
+function pintaEnvio() {
+  $('btnEnviar').disabled = !ENVIO_URL;
+  $('estEnvio').textContent = !ENVIO_URL ? t('El envío directo aún no está configurado: usa el correo.') : S.enviada ? t('Ficha enviada el {0} (registro n.º {1}). Si cambias algo, vuelve a enviarla: contará la última.', new Date(S.enviada.fecha).toLocaleString(locale()), S.enviada.registro) : '';
+}
+$('btnEnviar').onclick = async () => {
+  if (!ENVIO_URL || !exige()) return;
+  if (!S.autor.correo.trim().toLowerCase().endsWith(DOMINIO_CORREO)) return toast(t('El correo debe ser de la UMH (@umh.es).'), 6000);
+  const b = $('btnEnviar'); b.disabled = true; $('estEnvio').innerHTML = '<span class="spin"></span> ' + esc(t('Enviando la ficha…'));
+  try {
+    const r = await fetch(ENVIO_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: fichaJson(), redirect: 'follow'});
+    const j = await r.json();
+    if (!j.ok) throw new Error(t(ERR_ENVIO[j.error] || ERR_ENVIO.servidor));
+    S.enviada = {fecha: new Date().toISOString(), registro: j.registro}; await guardaYa(); pintaEnvio(); toast(t('Ficha recibida por el programa MedicinIA.'), 6000);
+  } catch (e) { $('estEnvio').textContent = e.message && !/fetch|network|json/i.test(e.message) ? e.message : t('No se ha podido conectar con el servicio. Revisa la conexión o envíala por correo.'); }
+  finally { b.disabled = !ENVIO_URL; }
 };
 $('btnMail').onclick = () => {
   if (!exige()) return; const a = S.ext.asig;
